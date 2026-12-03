@@ -11,13 +11,14 @@ Moodle has calendar types for Hijri, Persian, Thai and Hebrew dates, but none fo
 - Date fields (course start, due dates, quiz open and close) list Ethiopian days, months and years. What you pick is saved as the right moment, so everything still lines up with Gregorian users.
 - Month names in English (Meskerem to Pagume) and in Amharic (መስከረም to ጳጉሜን) when Moodle is in Amharic.
 - Time of day is unchanged: hours follow the clock set on the site, as with every calendar type.
+- The small calendar button next to date fields only appears for Gregorian dates (a core limit for every other calendar type); the day, month and year menus work as usual.
 
 ## Use it
 
 Install it, then pick who sees it:
 
 - The whole site: Site administration > Appearance > Calendar > Calendar type.
-- One person: their profile > Edit profile > Calendar type.
+- One person: Preferences > Calendar preferences > Preferred calendar (the menu shows once more than one type is installed).
 - One course, for everyone in it: Course settings > Appearance > Force calendar.
 
 ## How it was checked
