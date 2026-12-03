@@ -23,8 +23,8 @@ namespace calendartype_ethiopian;
  * @category   test
  * @copyright  2026 DevLMS
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \calendartype_ethiopian\structure
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(structure::class)]
 final class structure_test extends \advanced_testcase {
     /**
      * Known dates, checked against timeanddate.com and ICU's ethiopic calendar.
@@ -53,8 +53,8 @@ final class structure_test extends \advanced_testcase {
      * @param int $ey
      * @param int $em
      * @param int $ed
+     * @dataProvider known_dates_provider
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('known_dates_provider')]
     public function test_convert_from_gregorian(int $gy, int $gm, int $gd, int $ey, int $em, int $ed): void {
         $date = (new structure())->convert_from_gregorian($gy, $gm, $gd, 14, 35);
         $this->assertSame(['year' => $ey, 'month' => $em, 'day' => $ed, 'hour' => 14, 'minute' => 35], $date);
@@ -69,8 +69,8 @@ final class structure_test extends \advanced_testcase {
      * @param int $ey
      * @param int $em
      * @param int $ed
+     * @dataProvider known_dates_provider
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('known_dates_provider')]
     public function test_convert_to_gregorian(int $gy, int $gm, int $gd, int $ey, int $em, int $ed): void {
         $date = (new structure())->convert_to_gregorian($ey, $em, $ed, 9, 5);
         $this->assertSame(['year' => $gy, 'month' => $gm, 'day' => $gd, 'hour' => 9, 'minute' => 5], $date);
@@ -196,8 +196,8 @@ final class structure_test extends \advanced_testcase {
      * @param bool $fixday
      * @param bool $fixhour
      * @param string $expected
+     * @dataProvider date_string_provider
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('date_string_provider')]
     public function test_timestamp_to_date_string(
         int $time,
         string $format,
