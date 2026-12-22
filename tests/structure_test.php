@@ -16,6 +16,7 @@
 
 namespace calendartype_ethiopian;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\calendartype_ethiopian\structure::class)]
 /**
  * Tests for the Ethiopian calendar type.
  *
@@ -44,6 +45,7 @@ final class structure_test extends \advanced_testcase {
         ];
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('known_dates_provider')]
     /**
      * Gregorian dates turn into the right Ethiopian dates.
      *
@@ -60,6 +62,7 @@ final class structure_test extends \advanced_testcase {
         $this->assertSame(['year' => $ey, 'month' => $em, 'day' => $ed, 'hour' => 14, 'minute' => 35], $date);
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('known_dates_provider')]
     /**
      * Ethiopian dates turn back into the right Gregorian dates.
      *
@@ -187,6 +190,7 @@ final class structure_test extends \advanced_testcase {
         ];
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('date_string_provider')]
     /**
      * Timestamps format as Ethiopian dates.
      *
